@@ -20,13 +20,16 @@ func (v5) Variant() Variant {
 }
 
 // New returns a new UUID version 5 from the SHA-1 hash of the given data
-func (v5) New(toHash []byte) UUID {
+func (c v5) New(toHash []byte) UUID {
 	data := sha1.Sum(toHash)
 	// 20 bytes to 16 bytes
 	var data16 [16]byte
 	copy(data16[:], data[:])
 
-	return createUUID(data16, V5.Version(), V5.Variant())
+	uuid := UUID(data16)
+	uuid.setVersion(c.Version())
+	uuid.setVariant(c.Variant())
+	return uuid
 }
 
 // NewHex returns a new UUID version 5 as a hex string

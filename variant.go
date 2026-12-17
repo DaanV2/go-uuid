@@ -2,8 +2,6 @@ package uuid
 
 import (
 	"errors"
-
-	"github.com/DaanV2/go-uuid/util"
 )
 
 // Variant represents the variant of the UUID.
@@ -75,7 +73,7 @@ func VariantFromValue(value int) (Variant, error) {
 }
 
 // getVariant returns the variant of the UUID.
-func getVariant(u UUID) Variant {
+func getVariant(u *UUID) Variant {
 	data := u[VARIANT_BYTE_INDEX]
 
 	if data&getVariantMask(Variant0) == byte(Variant0) {
@@ -101,11 +99,18 @@ func getVariantMask(v Variant) byte {
 	// 1 1 0. 2 bits => 0b1110_0000
 	// 1 1 1. 3 bits => 0b1110_0000
 
-	c := util.PopCount(uint(v))
-	r := min(c+1, 3)
+	var result byte = 0b1100_0000
 
-	baseMask := 0b1111_0000_0000
-	outputMask := 0b1110_0000
+	switch v {
+	case Variant0:
+		result = 0b1000_0000
+	case Variant2, Variant3:
+		result = 0b1110_0000
+		// default:
+		// 	result = 0b1100_0000
+		// case Variant1:
+		// 	result = 0b1100_0000
+	}
 
-	return byte((baseMask >> r) & outputMask)
+	return result
 }

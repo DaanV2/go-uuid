@@ -27,7 +27,7 @@ func (v7) New() UUID {
 }
 
 // From returns a new UUID version 7 from the given time
-func (v7) From(t time.Time) UUID {
+func (c v7) From(t time.Time) UUID {
 	// UUIDv7 Field and Bit Layout:
 	// unix_ts_ms (48 bits) - Unix timestamp in milliseconds
 	// ver (4 bits) - version field
@@ -46,7 +46,10 @@ func (v7) From(t time.Time) UUID {
 	// Fill remaining bytes with random data
 	_, _ = rand.Read(data[6:])
 
-	return createUUID(data, V7.Version(), V7.Variant())
+	uuid := UUID(data)
+	uuid.setVersion(c.Version())
+	uuid.setVariant(c.Variant())
+	return uuid
 }
 
 // NewHex returns a new UUID version 7 as a hex string

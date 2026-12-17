@@ -24,11 +24,23 @@ func (u UUID) Bytes() [16]byte {
 }
 
 // Version returns the version of the UUID.
-func (u UUID) Version() Version {
+func (u *UUID) Version() Version {
 	return getVersion(u)
 }
 
 // Variant returns the variant of the UUID.
-func (u UUID) Variant() Variant {
+func (u *UUID) Variant() Variant {
 	return getVariant(u)
+}
+
+func (u *UUID) setVersion(v Version) {
+	versionMask := getVersionMask()
+
+	u[VERSION_BYTE_INDEX] = (u[VERSION_BYTE_INDEX] & ^versionMask) | byte(v)
+}
+
+func (u *UUID) setVariant(v Variant) {
+	variantMask := getVariantMask(v)
+
+	u[VARIANT_BYTE_INDEX] = (u[VARIANT_BYTE_INDEX] & ^variantMask) | byte(v)
 }

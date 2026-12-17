@@ -1,10 +1,14 @@
 package uuid
 
 // createUUID creates a UUID from the given bytes, version and variant.
+//go:fix inline
 func createUUID(bytes [TOTAL_BYTES]byte, version Version, variant Variant) UUID {
 	uuid := UUID(bytes)
 
-	return StampVersionVariant(uuid, version, variant)
+	uuid.setVersion(version)
+	uuid.setVariant(variant)
+
+	return uuid
 }
 
 func createBatchUUID(bytes []byte, version Version, variant Variant) []UUID {

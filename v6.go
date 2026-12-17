@@ -34,7 +34,7 @@ func (v6) New() (UUID, error) {
 
 // From returns a new UUID version 6 based on the given mac address and time
 // UUID v6 is a reordered version of UUID v1 for better database indexing
-func (v6) From(macAddress net.HardwareAddr, timestamp int64, nanoSeconds uint16) UUID {
+func (c v6) From(macAddress net.HardwareAddr, timestamp int64, nanoSeconds uint16) UUID {
 	// UUIDv6 Field and Bit Layout:
 	// time_high (32 bits) - bits 0-31: the high 32 bits of the timestamp
 	// time_mid (16 bits) - bits 32-47: the middle 16 bits of the timestamp
@@ -60,7 +60,10 @@ func (v6) From(macAddress net.HardwareAddr, timestamp int64, nanoSeconds uint16)
 	// mac address
 	copy(data[10:], macAddress)
 
-	return createUUID(data, V6.Version(), V6.Variant())
+	uuid := UUID(data)
+	uuid.setVersion(c.Version())
+	uuid.setVariant(c.Variant())
+	return uuid
 }
 
 // TimeData returns the current time and nano seconds

@@ -54,7 +54,7 @@ func Test_V3_NewBatch(t *testing.T) {
 		2 * uuid.TOTAL_BYTES,
 		3 * uuid.TOTAL_BYTES,
 		16 * uuid.TOTAL_BYTES,
-		16 * uuid.TOTAL_BYTES - 1,
+		16*uuid.TOTAL_BYTES - 1,
 	}
 
 	for _, size := range sizes {
@@ -92,7 +92,7 @@ func Test_V3_NewBatchWithSize(t *testing.T) {
 		2 * uuid.TOTAL_BYTES,
 		3 * uuid.TOTAL_BYTES,
 		16 * uuid.TOTAL_BYTES,
-		16 * uuid.TOTAL_BYTES - 1,
+		16*uuid.TOTAL_BYTES - 1,
 	}
 
 	for _, size := range sizes {

@@ -18,10 +18,14 @@ func (v3) Variant() Variant {
 }
 
 // New returns a new UUID version 3 from the MD5 hash of the given data
-func (v3) New(toHash []byte) UUID {
+func (c v3) New(toHash []byte) UUID {
 	data := md5.Sum(toHash)
 
-	return createUUID(data, V3.Version(), V3.Variant())
+	uuid := UUID(data)
+
+	uuid.setVersion(c.Version())
+	uuid.setVariant(c.Variant())
+	return uuid
 }
 
 // NewHex returns a new UUID version 3 as a hex string

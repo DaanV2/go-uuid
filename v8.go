@@ -29,11 +29,14 @@ func (v8) New() UUID {
 // From creates a UUID version 8 from custom data
 // The data should be exactly 16 bytes. If it's shorter, it will be padded with zeros.
 // If it's longer, only the first 16 bytes will be used.
-func (v8) From(data []byte) UUID {
+func (c v8) From(data []byte) UUID {
 	var buf [16]byte
 	copy(buf[:], data)
 
-	return createUUID(buf, V8.Version(), V8.Variant())
+	uuid := UUID(buf)
+	uuid.setVersion(c.Version())
+	uuid.setVariant(c.Variant())
+	return uuid
 }
 
 // NewHex returns a new UUID version 8 as a hex string

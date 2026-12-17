@@ -96,7 +96,7 @@ func parseCanonical(s string) (UUID, error) {
 // parseHex decodes the 32 character dash-less form.
 func parseHex(s string) (UUID, error) {
 	var u UUID
-	for i := 0; i < TOTAL_BYTES; i++ {
+	for i := range TOTAL_BYTES {
 		hi, ok := fromHexChar(s[i*2])
 		if !ok {
 			return Nil, fmt.Errorf("%w: invalid character '%c' at position %d", ErrInvalidFormat, s[i*2], i*2)

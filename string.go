@@ -39,9 +39,9 @@ func bytesToString(b [16]byte) string {
 }
 
 const (
-	zeroByte = byte('0')
-	nineByte = byte('9')
-	aByte    = byte('a')
+	zeroByte    = byte('0')
+	nineByte    = byte('9')
+	aByte       = byte('a')
 	offsetNineA = aByte - nineByte - 1
 )
 
@@ -90,7 +90,7 @@ func bytesToHexData(b [16]byte) [32]byte {
 	for i := range upperBits {
 		j := i * 2
 		result[j] = upperBits[i]
-		result[j + 1] = lowerBits[i]
+		result[j+1] = lowerBits[i]
 	}
 
 	return result

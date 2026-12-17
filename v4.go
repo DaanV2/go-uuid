@@ -23,13 +23,14 @@ func (v4) fill(buf []byte) {
 
 // New returns a new UUID version 4
 func (c v4) New() UUID {
-	var buf [16]byte
+	var buf [TOTAL_BYTES]byte
 	c.fill(buf[:])
+	uuid := UUID(buf)
 
-	version := V4.Version()
-	variant := V4.Variant()
+	uuid.setVersion(c.Version())
+	uuid.setVariant(c.Variant())
 
-	return createUUID(buf, version, variant)
+	return uuid
 }
 
 // NewHex returns a new UUID version 4 as a hex string

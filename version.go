@@ -87,7 +87,7 @@ func VersionFromValue(value int) (Version, error) {
 }
 
 // getVersion returns the version of the UUID.
-func getVersion(u UUID) Version {
+func getVersion(u *UUID) Version {
 	data := u[VERSION_BYTE_INDEX] & VERSION_BYTE_MASK
 
 	return Version(data)

@@ -39,7 +39,7 @@ func (v1) New() (UUID, error) {
 }
 
 // From returns a new UUID based on the given mac address and time
-func (v1) From(macAddress net.HardwareAddr, timestamp int64, nanoSeconds uint16) UUID {
+func (c v1) From(macAddress net.HardwareAddr, timestamp int64, nanoSeconds uint16) UUID {
 	// first 32 bites = time_low
 	// next 16 bites = time_mid
 	// next 16 bites = time_hi_version = time_high | version
@@ -60,7 +60,10 @@ func (v1) From(macAddress net.HardwareAddr, timestamp int64, nanoSeconds uint16)
 	// mac address
 	copy(data[10:], macAddress)
 
-	return createUUID(data, V1.Version(), V1.Variant())
+	uuid := UUID(data)
+	uuid.setVersion(c.Version())
+	uuid.setVariant(c.Variant())
+	return uuid
 }
 
 // TimeData returns the current time and nano seconds

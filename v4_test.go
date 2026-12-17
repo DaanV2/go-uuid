@@ -43,7 +43,7 @@ func Test_V4_NewBatch(t *testing.T) {
 		2 * uuid.TOTAL_BYTES,
 		3 * uuid.TOTAL_BYTES,
 		16 * uuid.TOTAL_BYTES,
-		16 * uuid.TOTAL_BYTES - 1,
+		16*uuid.TOTAL_BYTES - 1,
 		1000_000,
 	}
 
